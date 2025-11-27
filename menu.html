@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Wallet - Menú Principal</title>
+
+		<!-- cdn Boostrap CSS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <Style lin></Style>
+
+    <!-- Estilos CSS -->
+    <link rel="stylesheet" href="./assets/styles.css">
+
+	</head>
+
+	<body>
+		<div class="container shadow rounded-5 p-4 bg-primary-subtle text-primary">
+      <div class="row d-flex justify-content-between">
+        <div class="col"><h2>Menú Principal</h2></div>
+        <div class="col-3 justify-content-end"><a href="login.html">log out</a></div>
+      </div>
+			
+      <!-- Saldo en la cuenta -->
+			<div class="row">
+				<label for="saldo">Dinero en cuenta:</label><br>
+				<h3>$ <span id="saldo"></span></h3>
+			</div>
+      <br>
+      
+      <!-- Botones del Menú Principal -->
+			<div class="row">
+				<div class="col d-flex"><a href="deposit.html" class="btn btn-primary">Depositar</a></div>
+				<div class="col d-flex"><a href="sendmoney.html" class="btn btn-primary">Enviar Dinero</a></div>
+				<div class="col d-flex"><a href="transactions.html" class="btn btn-primary">Últimos Movimientos</a></div>
+			</div>
+			
+		</div>
+
+
+    <!-- Script para almacenar la información del saldo en el Local Storage -->
+    <script>
+      // 1. Obtener la clave de almacenamiento
+      const KEY_SALDO = 'saldoGuardado';
+
+      // 2. Función que se ejecuta al cargar la página
+      document.addEventListener('DOMContentLoaded', function() {
+          
+          // 3. Obtener la referencia al elemento <span> donde se mostrará el saldo
+          const elementoSaldo = document.getElementById('saldo');
+
+          // 4. Recuperar el saldo de localStorage
+          // Si no hay nada guardado, getDefaultSaldo será 0
+          let saldoActual = parseFloat(localStorage.getItem(KEY_SALDO)) || 0;
+
+          // 5. Aplicar formato y actualizar el contenido HTML
+          actualizarDisplay(saldoActual, elementoSaldo);
+      });
+
+      // Función auxiliar para formatear y mostrar el saldo
+      function actualizarDisplay(saldo, elemento) {
+          // Saldo se muestra con dos decimales
+          elemento.textContent = saldo.toFixed(2); 
+      }
+    </script>
+    
+    <!-- jQuery CDN (antes de Bootstrap JS) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- CDN Boostrap JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+	
+	</body>	
+	
+</html>
